@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>UselessButFun. Useless. But fun. Buy it anyway.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#FFC91A;--yellow2:#FFE45C;--pink:#FF2E7E;--pink2:#FF5C9E;--navy:#101C3D;--navy2:#1B2A52;--paper:#FFF8E1;--card:#FFFFFF;--ink:#101C3D;--muted:#4A5578;--line:#101C3D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+h1,h2,h3,.fred{font-family:'Fredoka',sans-serif;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.topbar{background:var(--navy);color:#fff;text-align:center;font-size:.82rem;font-weight:800;padding:8px 12px}
+.topbar b{color:var(--yellow)}
+header.hero{background:var(--yellow);border-bottom:4px solid var(--navy);padding:22px 0 0;overflow:hidden}
+.logo{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(2rem,7vw,3.4rem);line-height:.95}
+.logo span{color:var(--pink)}
+.tagline{font-family:'Fredoka',sans-serif;font-size:clamp(1.15rem,4vw,1.7rem);font-weight:600;margin:6px 0 4px}
+.sub{font-weight:800;color:var(--navy2);max-width:560px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border:3px solid var(--navy);border-radius:999px;font-weight:900;text-decoration:none;cursor:pointer;font-size:1rem;background:#fff;color:var(--navy)}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:4px 4px 0 var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy)}
+nav.mainnav{position:sticky;top:0;z-index:50;background:var(--navy);padding:8px 0}
+nav.mainnav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.mainnav .wrap::-webkit-scrollbar{display:none}
+.navlink{flex:0 0 auto;min-height:40px;padding:8px 14px;border-radius:999px;border:2px solid transparent;background:transparent;color:#fff;font-weight:900;cursor:pointer;font-size:.95rem}
+.navlink.active{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.marquee{background:var(--pink);color:#fff;font-weight:900;padding:8px 0;overflow:hidden;white-space:nowrap;font-size:.9rem}
+.marquee-inner{display:inline-block;animation:scroll 22s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-inner{animation:none}}
+section{padding:28px 0 8px}
+.kicker{display:inline-block;background:var(--navy);color:var(--yellow);font-weight:900;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+h2.title{font-size:clamp(1.7rem,5vw,2.4rem);margin:10px 0 6px;line-height:1.05}
+.lede{font-weight:700;color:var(--muted);max-width:640px;margin:0 0 14px}
+.deal-card{background:var(--navy);color:#fff;border-radius:20px;padding:20px;border:4px solid var(--navy);box-shadow:8px 8px 0 var(--pink)}
+.deal-card .price{font-family:'Fredoka',sans-serif;font-size:2.2rem;color:var(--yellow)}
+.daytabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.daytab{min-height:44px;padding:8px 14px;border-radius:999px;border:3px solid var(--navy);background:#fff;font-weight:900;cursor:pointer}
+.daytab.active{background:var(--pink);color:#fff}
+.filters{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:14px;margin:14px 0}
+.filters h3{margin:4px 0 8px;font-size:1rem}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pill{min-height:40px;padding:7px 13px;border-radius:999px;border:2.5px solid var(--navy);background:#fff;font-weight:900;cursor:pointer;font-size:.9rem}
+.pill.active{background:var(--navy);color:var(--yellow)}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:200px;padding:10px 14px;border:3px solid var(--navy);border-radius:999px;font-size:1rem;font-weight:700}
+.countline{font-weight:900;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:3px solid var(--navy);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px;box-shadow:5px 5px 0 rgba(16,28,61,.15)}
+.tile{height:86px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;border:2.5px solid var(--navy)}
+.card h3{font-size:1rem;margin:0;line-height:1.25;font-family:'Nunito',sans-serif;font-weight:900}
+.why{font-size:.92rem;font-weight:700;color:var(--navy2);margin:0;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:900;background:var(--yellow2);border:2px solid var(--navy);border-radius:999px;padding:2px 8px}
+.chip.pink{background:#FFD3E6}
+.price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price{font-family:'Fredoka',sans-serif;font-size:1.45rem;font-weight:700}
+.checked{font-size:.75rem;font-weight:800;color:var(--muted)}
+.stars{color:var(--pink);font-weight:900;font-size:.9rem}
+.note{font-size:.78rem;font-weight:700;color:#8A4B00;background:#FFF1C9;border-radius:8px;padding:6px 8px;margin:0}
+.buy{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:var(--pink);color:#fff;border:3px solid var(--navy);font-weight:900;text-decoration:none;box-shadow:3px 3px 0 var(--navy);cursor:pointer;width:100%;font-size:.95rem}
+.buy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy)}
+.disclosure{background:#fff;border:3px dashed var(--pink);border-radius:12px;padding:10px 14px;font-weight:800;font-size:.88rem;margin:16px 0}
+.page{display:none}
+.page.active{display:block}
+.prose{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:20px;font-weight:700}
+.prose p{margin:0 0 12px}
+footer{background:var(--navy);color:#fff;margin-top:36px;padding:28px 0 40px}
+footer a{color:var(--yellow);font-weight:900}
+.footlinks{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+.footlinks button{background:none;border:none;color:var(--yellow);font-weight:900;cursor:pointer;font-size:1rem;min-height:40px;padding:6px 4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;font-weight:900;padding:14px 18px;border-radius:14px;border:3px solid var(--yellow);z-index:99;max-width:92vw;text-align:center;transition:transform .25s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.empty{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:22px;text-align:center;font-weight:900}
+</style>
+</head>
+<body>
+<div class="topbar">As an Amazon Associate I earn from qualifying purchases. Prices were checked on the dates shown. Prices move on Amazon, so check again at checkout.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo">Useless<span>But</span>Fun</div>
+    <p class="tagline">Useless. But fun. Buy it anyway.</p>
+    <p class="sub">100 gloriously pointless gifts that will win the party. White Elephant steals, weird finds, and presents for people who are impossible to buy for. Entertainment first. Selling second. Laughing always.</p>
+    <div class="hero-cta">
+      <button class="btn btn-pink" data-goto="feed">Scroll the weird finds</button>
+      <button class="btn" data-goto="white">Find a White Elephant winner</button>
+      <button class="btn btn-navy" data-goto="gift">Gift finder by person</button>
+    </div>
+  </div>
+  <div class="marquee"><span class="marquee-inner">YODELING PICKLE &nbsp;★&nbsp; SCREAMING GOAT &nbsp;★&nbsp; CHICKEN LEG SOCKS &nbsp;★&nbsp; TACOSAURUS &nbsp;★&nbsp; BURRITO BLANKET &nbsp;★&nbsp; YODELING PICKLE &nbsp;★&nbsp; SCREAMING GOAT &nbsp;★&nbsp; CHICKEN LEG SOCKS &nbsp;★&nbsp; TACOSAURUS &nbsp;★&nbsp; BURRITO BLANKET &nbsp;★&nbsp;</span></div>
+</header>
+
+<nav class="mainnav" aria-label="Main">
+  <div class="wrap">
+    <button class="navlink active" data-view="home">Weird Finds</button>
+    <button class="navlink" data-view="home" data-scroll="white">White Elephant</button>
+    <button class="navlink" data-view="home" data-scroll="gift">Gift Finder</button>
+    <button class="navlink" data-view="home" data-scroll="deal">Daily Deal</button>
+    <button class="navlink" data-view="about">About</button>
+    <button class="navlink" data-view="contact">Contact</button>
+    <button class="navlink" data-view="privacy">Privacy</button>
+  </div>
+</nav>
+
+<main>
+<!-- HOME VIEW -->
+<div class="page active" id="view-home">
+  <section id="deal">
+    <div class="wrap">
+      <span class="kicker">Daily Funny Deal</span>
+      <h2 class="title">One ridiculous deal. Every day.</h2>
+      <p class="lede">A 7 day rotation of our favourite nonsense. Tap a day to see what is stealing the show. Day 1 is the legend itself.</p>
+      <div class="daytabs" id="dayTabs"></div>
+      <div class="deal-card" id="dealCard"></div>
+      <div class="disclosure">As an Amazon Associate I earn from qualifying purchases. Buy buttons are placeholders until our Associates links go live.</div>
+    </div>
+  </section>
+
+  <section id="white">
+    <div class="wrap">
+      <span class="kicker">White Elephant Finder</span>
+      <h2 class="title">Win the gift swap. Steal the show.</h2>
+      <p class="lede">White Elephant rules are simple. Bring something funny. Watch everyone fight to steal it. Pick your budget, pick your crowd, and grab a gift with a high steal rating.</p>
+      <div class="filters">
+        <h3>Budget</h3>
+        <div class="pillrow" id="weBudget"></div>
+        <h3>Crowd</h3>
+        <div class="pillrow" id="weCrowd"></div>
+      </div>
+      <p class="countline" id="weCount"></p>
+      <div class="grid" id="weGrid"></div>
+      <div class="disclosure">As an Amazon Associate I earn from qualifying purchases.</div>
+    </div>
+  </section>
+
+  <section id="gift">
+    <div class="wrap">
+      <span class="kicker">Funny Gift Finder</span>
+      <h2 class="title">Who are you buying for?</h2>
+      <p class="lede">Tap a person. Get gifts that will actually get a laugh, not a polite smile and a drawer.</p>
+      <div class="filters"><div class="pillrow" id="giftPills" style="margin:0"></div></div>
+      <p class="countline" id="giftCount"></p>
+      <div class="grid" id="giftGrid"></div>
+      <div class="disclosure">As an Amazon Associate I earn from qualifying purchases.</div>
+    </div>
+  </section>
+
+  <section id="feed">
+    <div class="wrap">
+      <span class="kicker">The Weird Finds Feed</span>
+      <h2 class="title">All 100 finds. No boring ones survived.</h2>
+      <p class="lede">Every product below was price checked on the date shown. Steal rating is our party test. 5 means people will fight over it. 1 means it is still funny, just quieter about it.</p>
+      <div class="filters">
+        <div class="searchrow">
+          <input type="search" id="searchBox" placeholder="Search the nonsense. Try pickle, goat, socks..." aria-label="Search products">
+          <select id="sortSel" aria-label="Sort products" style="padding:10px 12px;border:3px solid var(--navy);border-radius:999px;font-weight:900">
+            <option value="num">Sort: As listed</option>
+            <option value="steal">Sort: Most stealable</option>
+            <option value="low">Sort: Price low to high</option>
+            <option value="high">Sort: Price high to low</option>
+          </select>
+        </div>
+      </div>
+      <p class="countline" id="feedCount"></p>
+      <div class="grid" id="feedGrid"></div>
+      <div class="disclosure">As an Amazon Associate I earn from qualifying purchases. Prices and availability can change after the check date shown on each card.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="view-about">
+  <section><div class="wrap">
+    <span class="kicker">About</span>
+    <h2 class="title">We find the gifts people actually talk about.</h2>
+    <div class="prose">
+      <p>UselessButFun started with a simple party truth. Nobody remembers the sensible gift. Everybody remembers the yodeling pickle.</p>
+      <p>So we hunt for the funny stuff. White Elephant winners. Weird desk toys. Kitchen gadgets with one silly job. Gifts for dads, bosses, exes, and that one person who has everything.</p>
+      <p>Every price on this site was checked on the date printed on the card. Amazon prices move a lot, so always check again before you buy. If a price looks stale, that is because we would rather show you the honest check date than make one up.</p>
+      <p>No fake reviews here. No invented testimonials. Just a funny reason for every single product, written by a human who laughed while writing it.</p>
+      <p>Useless. But fun. Buy it anyway.</p>
+    </div>
+    <div class="disclosure">As an Amazon Associate I earn from qualifying purchases.</div>
+  </div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="view-contact">
+  <section><div class="wrap">
+    <span class="kicker">Contact</span>
+    <h2 class="title">Found something weirder? Tell us.</h2>
+    <div class="prose">
+      <p>Spotted a product so pointless it deserves a medal? Got a White Elephant story where a gift got stolen six times? Want to suggest a gift category?</p>
+      <p>Send it our way by email and we will take a look. The weirder the better. Bonus points if it makes a noise.</p>
+      <p><a class="btn btn-pink" href="mailto:hello@uselessbutfun.example">Email UselessButFun</a></p>
+      <p style="font-size:.9rem;color:var(--muted)">Note for sellers. We do not sell placements and we do not post paid reviews. If it is not funny, it does not go on the site.</p>
+    </div>
+    <div class="disclosure">As an Amazon Associate I earn from qualifying purchases.</div>
+  </div></section>
+</div>
+
+<!-- PRIVACY -->
+<div class="page" id="view-privacy">
+  <section><div class="wrap">
+    <span class="kicker">Privacy</span>
+    <h2 class="title">Privacy, in plain English.</h2>
+    <div class="prose">
+      <p>This site is a simple gift guide. We do not run accounts, we do not sell your data, and this page does not store what you type in the search box. Your searches and filter picks stay in your browser while you browse.</p>
+      <p>When you tap a buy button and land on Amazon, Amazon handles your order, your payment, and your delivery. Amazon has its own privacy policy, and that policy covers everything that happens on Amazon.</p>
+      <p>As an Amazon Associate I earn from qualifying purchases. That means if you buy through a link from this site once our Associates links are live, we may earn a small commission at no extra cost to you.</p>
+      <p>Prices on this site were checked on the dates shown on each product card. Prices and availability can change at any time on Amazon.</p>
+      <p>Questions about privacy? Use the Contact page and ask. Short question, straight answer.</p>
+    </div>
+    <div class="disclosure">As an Amazon Associate I earn from qualifying purchases.</div>
+  </div></section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fred" style="font-size:1.6rem">Useless<span style="color:var(--pink)">But</span>Fun</div>
+    <p style="font-weight:800;max-width:520px">Useless. But fun. Buy it anyway. 100 verified funny finds for White Elephant parties, Christmas, birthdays, and every person who is impossible to buy for.</p>
+    <div class="footlinks">
+      <button data-view="home">Weird Finds</button>
+      <button data-view="about">About</button>
+      <button data-view="contact">Contact</button>
+      <button data-view="privacy">Privacy</button>
+    </div>
+    <p style="font-weight:800;font-size:.9rem">As an Amazon Associate I earn from qualifying purchases. All buy buttons are placeholders until a real Amazon Associates ID is added. No Associates tag has been invented for this site.</p>
+    <p style="font-size:.85rem;opacity:.85">Prices checked 3 Dec 2026 unless a different date is shown on the card. A few older checks are labelled honestly on their cards. Always recheck the live price on Amazon.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var PRODUCTS=[
+{id:1,name:"The Screaming Goat Book and Figure",price:"$7.96",num:7.96,checked:"3 Dec 2026",why:"Press the goat and it screams. The whole room will press it.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:5,gift:["Boss"],icon:"🐐"},
+{id:2,name:"Funny Chicken Leg Socks for Women, Chicken Feet Novelty Gag Gifts",price:"$7.99",num:7.99,checked:"3 Dec 2026",why:"Your legs turn into chicken legs, claws and all.",budget:"Under $10",cat:"Socks",crowd:"Friends",steal:5,gift:["Sister"],icon:"🧦"},
+{id:3,name:"Chunace Toilet Light Motion Sensor for Bathroom, Funny Gag Gifts, 16 Color LED Night Light",price:"$8.49",num:8.49,checked:"3 Dec 2026",why:"It turns the toilet bowl into a disco at 3am.",budget:"Under $10",cat:"Bathroom",crowd:"Family",steal:4,gift:["Brother"],icon:"🚽"},
+{id:4,name:"Accoutrements Bacon Strips Bandages",price:"$6.83",num:6.83,checked:"3 Dec 2026",why:"Bandages that look like raw bacon, in a tin with a free prize inside.",budget:"Under $10",cat:"Party",crowd:"Any",steal:3,gift:[],icon:"🥓"},
+{id:5,name:"Hutzler 571 Banana Slicer",price:"$7.04",num:7.04,checked:"3 Dec 2026",why:"A gadget that does one job a knife already does, in one press.",budget:"Under $10",cat:"Kitchen",crowd:"Family",steal:4,gift:["Mum"],icon:"🍌",note:"Another source listed $7.35 the same day. Price varies by seller."},
+{id:6,name:"Dad Jokes Paperback Book, by Jimmy Niro",price:"$5.01",num:5.01,checked:"3 Dec 2026",why:"Over 600 jokes so bad someone will read them out loud all night.",budget:"Under $10",cat:"Books",crowd:"Family",steal:3,gift:["Dad"],icon:"📖"},
+{id:7,name:"CAS Nosey Nose Pencil Sharpener Novelty Gag Gift",price:"$4.98",num:4.98,checked:"16 Dec 2024",why:"You sharpen the pencil in its nostril. That is the whole joke.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:3,gift:["Boss"],icon:"👃",note:"Price last tracked 16 Dec 2024, so it is stale. Recheck the live price before buying."},
+{id:8,name:"Mini Funny Positive Potato, Cute Wool Funny Knitted Positive Potato",price:"$5.69",num:5.69,checked:"3 Dec 2026",why:"A tiny knitted potato that believes in you more than your boss does.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:4,gift:["Boss","Sister"],icon:"🥔"},
+{id:9,name:"MunnyGrubbers Original World's Smallest Violin Toy Keychain With Playable Sad Music",price:"$6.99",num:6.99,checked:"3 Dec 2026",why:"A tiny violin that plays a sad song every time someone complains.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:4,gift:["Ex","Boss"],icon:"🎻"},
+{id:10,name:"Archie McPhee Instant Underpants. Just Add Water, One Pair",price:"$5.69",num:5.69,checked:"3 Dec 2026",why:"Emergency underpants that arrive as a pellet and need water to exist.",budget:"Under $10",cat:"Party",crowd:"Friends",steal:4,gift:["Brother","Ex"],icon:"🩲"},
+{id:11,name:"AQKILO Squirrel Finger Puppet Set, Animals Puppet Show Theater Props, Novelty Toys Weird Stuff Gifts",price:"$5.99",num:5.99,checked:"3 Dec 2026",why:"Your hand becomes a squirrel. No explanation needed.",budget:"Under $10",cat:"Party",crowd:"Family",steal:4,gift:[],icon:"🐿️"},
+{id:12,name:"Gemmy The Official BS Button",price:"$9.46",num:9.46,checked:"3 Dec 2026",why:"A big red button that yells BS with a siren whenever someone tells a tall tale.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:5,gift:["Boss","Ex"],icon:"🔴"},
+{id:13,name:"Wacky Waving Inflatable Tube Guy (RP Minis)",price:"$7.64",num:7.64,checked:"3 Dec 2026",why:"A tiny car dealership tube guy flailing on your desk all day.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:5,gift:["Boss"],icon:"🎈",note:"$7.64 was a Cyber Week deal price. Another list showed $11.66. It may rise after the sale."},
+{id:14,name:"Witty Yeti Dehydrated Water 16oz Can",price:"$9.99",num:9.99,checked:"3 Dec 2026",why:"A can of water with no water in it. Just add water.",budget:"Under $10",cat:"Party",crowd:"Friends",steal:4,gift:["Someone Who Has Everything","Ex"],icon:"🥫"},
+{id:15,name:"Lightsaber Chopsticks Light Up, LED Glowing Light Saber Star Wars Chop Sticks",price:"$9.97",num:9.97,checked:"3 Dec 2026",why:"Dinner becomes a lightsaber duel, and sushi never stood a chance.",budget:"Under $10",cat:"Kitchen",crowd:"Friends",steal:4,gift:["Gamers","Brother"],icon:"🥢"},
+{id:16,name:"Archie McPhee Inflatable Unicorn Horn for Cats",price:"$9.99",num:9.99,checked:"3 Dec 2026",why:"Your cat becomes a unicorn for about four seconds, then plots revenge.",budget:"Under $10",cat:"Pets",crowd:"Family",steal:5,gift:["Pet Lovers"],icon:"🦄"},
+{id:17,name:"Taco Cat Goat Cheese Pizza Card Game",price:"$7.11",num:7.11,checked:"3 Dec 2026",why:"Shout taco, cat, goat, cheese, pizza, then slap the pile before your brain catches up.",budget:"Under $10",cat:"Party",crowd:"Family",steal:5,gift:[],icon:"🌮"},
+{id:18,name:"DR DINGUS Finger Hands, 10 Pack",price:"$8.99",num:8.99,checked:"3 Dec 2026",why:"Ten tiny rubber hands for your fingers, for puppet shows nobody asked for.",budget:"Under $10",cat:"Party",crowd:"Friends",steal:4,gift:["Brother"],icon:"🖐️"},
+{id:19,name:"The Golden Girls Mad Libs",price:"$5.57",num:5.57,checked:"3 Dec 2026",why:"Fill in the blanks and turn a classic TV episode into total nonsense.",budget:"Under $10",cat:"Books",crowd:"Family",steal:3,gift:["Mum","Sister"],icon:"📖"},
+{id:20,name:"Farting Poop Pen (Classic)",price:"$9.99",num:9.99,checked:"3 Dec 2026",why:"A pen shaped like poop that farts when you click it. It also writes.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:4,gift:["Brother","Boss"],icon:"🖊️"},
+{id:21,name:"Pug Tongue Tape Measure",price:"$9.99",num:9.99,checked:"3 Dec 2026",why:"Measure things with a pug tongue. Deeply unsettling, surprisingly useful.",budget:"Under $10",cat:"Desk",crowd:"Friends",steal:3,gift:["Pet Lovers"],icon:"🐶"},
+{id:22,name:"Giant Fist Koozie",price:"$9.99",num:9.99,checked:"3 Dec 2026",why:"Your drink stays cold while your hand looks like it could settle an argument.",budget:"Under $10",cat:"Party",crowd:"Friends",steal:3,gift:["Brother"],icon:"✊"},
+{id:23,name:"Bubble Gum Magnets (4-Pack)",price:"$8.99",num:8.99,checked:"3 Dec 2026",why:"Fake gum stuck to the fridge, exactly where nobody wants gum.",budget:"Under $10",cat:"Kitchen",crowd:"Family",steal:2,gift:["Mum"],icon:"🧲"},
+{id:24,name:"Cat Butt Fridge Magnets",price:"$9.99",num:9.99,checked:"3 Dec 2026",why:"Six cat butts holding up your shopping list. Your fridge will never recover.",budget:"Under $10",cat:"Kitchen",crowd:"Family",steal:3,gift:["Pet Lovers","Mum"],icon:"🐱"},
+{id:25,name:"Tinideya 9 Pcs Rock Adoption Kit, Cute Low-maintenance Desk Companions",price:"$9.89",num:9.89,checked:"3 Dec 2026",why:"Adopt a rock. It needs no food, no walks, and no attention at all.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:3,gift:["Someone Who Has Everything","Pet Lovers"],icon:"🪨"},
+{id:26,name:"Archie McPhee Yodeling Pickle: A Musical Toy",price:"$13.99",num:13.99,checked:"3 Dec 2026",why:"It is a pickle, and it yodels, and that is the whole job.",budget:"$10-$25",cat:"Party",crowd:"Any",steal:5,gift:["Someone Who Has Everything","Brother"],icon:"🥒"},
+{id:27,name:"Funwares Original Tacosaurus, Dinosaur Taco Holder, Hold 2 Tacos",price:"$19.99",num:19.99,checked:"3 Dec 2026",why:"A T. rex carries your tacos on its back like it is normal.",budget:"$10-$25",cat:"Kitchen",crowd:"Family",steal:5,gift:["Brother","Dad"],icon:"🦖"},
+{id:28,name:"The Original Nessie Ladle by OTOTO, Soup Ladle, Loch Ness design",price:"$24.95",num:24.95,checked:"3 Dec 2026",why:"The Loch Ness Monster pops out of your soup to say hi.",budget:"$10-$25",cat:"Kitchen",crowd:"Family",steal:4,gift:["Mum","Someone Who Has Everything"],icon:"🍲",note:"Price varies by colour and seller, $17.96 to $24.95 seen."},
+{id:29,name:"World's Okayest Employee, 11oz White Coffee Mug, by CBT Mugs",price:"$12.99",num:12.99,checked:"3 Dec 2026",why:"It celebrates being proudly, gloriously average at work.",budget:"$10-$25",cat:"Desk",crowd:"Office",steal:3,gift:["Boss","Coffee Lovers"],icon:"☕"},
+{id:30,name:"Chia Pet Bob Ross with Seed Pack, Decorative Pottery Planter",price:"$22.80",num:22.80,checked:"3 Dec 2026",why:"You grow Bob Ross a happy little afro out of chia sprouts.",budget:"$10-$25",cat:"Home",crowd:"Family",steal:4,gift:["Someone Who Has Everything"],icon:"🌱"},
+{id:31,name:"Larkmo Prank Gag Lottery Tickets, 8 Total Tickets",price:"$10.99",num:10.99,checked:"3 Dec 2026",why:"Someone thinks they just won $50,000, for about three seconds.",budget:"$10-$25",cat:"Party",crowd:"Friends",steal:4,gift:["Ex","Brother"],icon:"🎟️"},
+{id:32,name:"Zulay Kitchen Burritos Tortilla Throw Blanket Double Sided 36 inches",price:"$14.99",num:14.99,checked:"3 Dec 2026",why:"You get to roll yourself up like a human burrito.",budget:"$10-$25",cat:"Home",crowd:"Family",steal:5,gift:["Sister"],icon:"🌯"},
+{id:33,name:"Nostalgia HDT600RETRORED Retro Pop-Up 2 Hot Dog and Bun Toaster",price:"$24.99",num:24.99,checked:"3 Dec 2026",why:"It is a toaster with one job, and that job is hot dogs.",budget:"$10-$25",cat:"Kitchen",crowd:"Family",steal:4,gift:["Dad"],icon:"🌭"},
+{id:34,name:"Screaming Goat Button Keychain, Gag Gifts, Screaming Goat Desk Toy Talking Button",price:"$14.99",num:14.99,checked:"3 Dec 2026",why:"Press the button and a goat screams, and the whole room loses it.",budget:"$10-$25",cat:"Desk",crowd:"Office",steal:4,gift:["Boss"],icon:"🐐"},
+{id:35,name:"Taco Cat Goat Cheese Pizza Ridiculously Large Edition, Oversized Card Game",price:"$14.99",num:14.99,checked:"3 Dec 2026",why:"It is the same chaotic slap-the-pile game, now too big to ignore.",budget:"$10-$25",cat:"Party",crowd:"Family",steal:4,gift:[],icon:"🌮"},
+{id:36,name:"Mattel Games Magic 8 Ball Kids Toy, Retro Themed Novelty Fortune Teller",price:"$14.99",num:14.99,checked:"3 Dec 2026",why:"You ask it a serious question and it answers with total confidence and zero facts.",budget:"$10-$25",cat:"Party",crowd:"Any",steal:3,gift:["Ex","Someone Who Has Everything"],icon:"🎱"},
+{id:37,name:"Dash Mini Waffle Maker, 4-Inch Nonstick Cooking Surface, Red",price:"$10.99",num:10.99,checked:"3 Dec 2026",why:"It makes one tiny waffle at a time, like a waffle maker on a diet.",budget:"$10-$25",cat:"Kitchen",crowd:"Family",steal:4,gift:["Mum","Sister"],icon:"🧇"},
+{id:38,name:"Saucemoto Dip Clip, Car sauce holder for ketchup and dipping sauces, 2 count pack, Pink",price:"$12.99",num:12.99,checked:"3 Dec 2026",why:"It clips sauce to your car vent, because fries deserve a cup holder too.",budget:"$10-$25",cat:"Kitchen",crowd:"Friends",steal:3,gift:["Dad","Brother"],icon:"🍟"},
+{id:39,name:"Emotional Support Chicken Nuggets Plush by Relatable, Includes 5 Plushies with Basket",price:"$16.97",num:16.97,checked:"3 Dec 2026",why:"It is a basket of nuggets offering emotional support, no questions asked.",budget:"$10-$25",cat:"Home",crowd:"Friends",steal:5,gift:["Sister","Ex"],icon:"🍗"},
+{id:40,name:"Toilet Golf Game",price:"$16.99",num:16.99,checked:"3 Dec 2026",why:"It turns bathroom time into a putting green, which is exactly as silly as it sounds.",budget:"$10-$25",cat:"Party",crowd:"Friends",steal:4,gift:["Dad","Brother"],icon:"⛳",note:"Price varies by seller, $13.39 to $16.99 seen."},
+{id:41,name:"Rainbow Socks Pizza Box Socks, 4 Pairs",price:"$14.99",num:14.99,checked:"3 Dec 2026",why:"It looks like a pizza box, then you open it and it is socks.",budget:"$10-$25",cat:"Wearable",crowd:"Any",steal:3,gift:["Brother","Sister"],icon:"🍕"},
+{id:42,name:"Desktop Therapist Gregory",price:"$24.99",num:24.99,checked:"3 Dec 2026",why:"A tiny therapist on your desk gives you 16 canned pep talks.",budget:"$10-$25",cat:"Desk",crowd:"Office",steal:4,gift:["Boss","Ex"],icon:"🛋️"},
+{id:43,name:"ROKAKU Light-Up Desktop Punching Bags, Set of 4",price:"$19.99",num:19.99,checked:"3 Dec 2026",why:"Four little faces light up when you smack them, which is very satisfying after a long meeting.",budget:"$10-$25",cat:"Desk",crowd:"Office",steal:4,gift:["Boss"],icon:"🥊"},
+{id:44,name:"Fred Manatea Tea Infuser",price:"$17.39",num:17.39,checked:"3 Dec 2026",why:"A manatee hangs off your mug while it steeps your tea.",budget:"$10-$25",cat:"Kitchen",crowd:"Family",steal:3,gift:["Mum","Coffee Lovers"],icon:"🫖"},
+{id:45,name:"SipCaddy Suction Cup Drink Holder",price:"$12.99",num:12.99,checked:"3 Dec 2026",why:"It sticks your drink to the shower wall, because why not.",budget:"$10-$25",cat:"Home",crowd:"Friends",steal:3,gift:["Brother"],icon:"🥤"},
+{id:46,name:"Foxelli Bluetooth Beanie",price:"$19.97",num:19.97,checked:"3 Dec 2026",why:"It is a beanie with speakers in it, so your hat plays music.",budget:"$10-$25",cat:"Wearable",crowd:"Any",steal:4,gift:["Brother","Gamers"],icon:"🎧"},
+{id:47,name:"Exploding Kittens Original Edition, 2-5 Players, Ages 7+",price:"$19.82",num:19.82,checked:"3 Dec 2026",why:"It is Russian roulette, but with kittens and explosions.",budget:"$10-$25",cat:"Party",crowd:"Family",steal:4,gift:["Pet Lovers"],icon:"🐱"},
+{id:48,name:"LEGO Botanicals Happy Plants Building Toy, 10349",price:"$18.39",num:18.39,checked:"3 Dec 2026",why:"Two smiling LEGO plants that never need watering and never die.",budget:"$10-$25",cat:"Home",crowd:"Family",steal:3,gift:["Mum","Someone Who Has Everything"],icon:"🌿",note:"List price $22.99, deal price $18.39 seen."},
+{id:49,name:"inkArts Shark Blanket Hoodie",price:"$24.99",num:24.99,checked:"3 Dec 2026",why:"You become a shark, with fins, teeth, and a tail, on the couch.",budget:"$10-$25",cat:"Wearable",crowd:"Family",steal:5,gift:["Sister","Brother"],icon:"🦈"},
+{id:50,name:"Bananagrams Classic Word Game, 144 Letter Tiles in Portable Banana Pouch",price:"$11.99",num:11.99,checked:"3 Dec 2026",why:"It is Scrabble in a banana pouch, played at full speed.",budget:"$10-$25",cat:"Party",crowd:"Family",steal:3,gift:["Mum"],icon:"🍌"},
+{id:51,name:"Toilet Night Light 2Pack by Ailun, Motion Sensor Activated LED Light, 8 Colors Changing",price:"$9.89",num:9.89,checked:"3 Dec 2026",why:"Your toilet glows like a disco at 3am.",budget:"Under $10",cat:"Bathroom",crowd:"Any",steal:4,gift:["Brother"],icon:"💡"},
+{id:52,name:"TOPIST Angry Mama Microwave Cleaner",price:"$7.49",num:7.49,checked:"3 Dec 2026",why:"A tiny angry lady steams your microwave clean while looking furious.",budget:"Under $10",cat:"Kitchen",crowd:"Family",steal:5,gift:["Mum"],icon:"😤",note:"Other sources list $9.99. Price varies."},
+{id:53,name:"NEW OTOTO Sir Peels A-Lot Medieval Knight Vegetable Peeler",price:"$14.95",num:14.95,checked:"3 Dec 2026",why:"A knight in armour whose only quest is peeling potatoes.",budget:"$10-$25",cat:"Kitchen",crowd:"Family",steal:5,gift:["Dad","Mum"],icon:"⚔️"},
+{id:54,name:"Genuine Fred PIZZA BOSS 3000 Circular Saw Pizza Cutter",price:"$19.99",num:19.99,checked:"3 Dec 2026",why:"Pizza night now needs safety goggles and a power tool attitude.",budget:"$10-$25",cat:"Kitchen",crowd:"Friends",steal:5,gift:["Dad","Brother"],icon:"🍕"},
+{id:55,name:"OTOTO Splatypus Jar Spatula for Scooping and Scraping",price:"$14.95",num:14.95,checked:"3 Dec 2026",why:"A platypus dives into the peanut butter jar so you do not have to.",budget:"$10-$25",cat:"Kitchen",crowd:"Family",steal:4,gift:["Mum"],icon:"🦫",note:"$9.99 on sale seen elsewhere, $14.95 list."},
+{id:56,name:"Magnetic Goose Key Holder",price:"$14.98",num:14.98,checked:"3 Dec 2026",why:"The goose has your keys, and the goose is not giving them back without a stare.",budget:"$10-$25",cat:"Home",crowd:"Office",steal:4,gift:["Boss","Someone Who Has Everything"],icon:"🪿",note:"Up to $22.98 seen from other sellers."},
+{id:57,name:"POPLAY Screaming Chicken, Squeaky Chicken Dog Toys Gag Gifts Prank",price:"$7.99",num:7.99,checked:"3 Dec 2026",why:"Squeeze it and it screams like it saw its own dinner plans.",budget:"Under $10",cat:"Home",crowd:"Friends",steal:4,gift:["Pet Lovers","Brother"],icon:"🐔"},
+{id:58,name:"Poo-Pourri Before-You-Go Toilet Spray 2-Ounce Bottle, Original (PP-002)",price:"$9.49",num:9.49,checked:"3 Dec 2026",why:"Spray before you go and pretend nothing ever happened in there.",budget:"Under $10",cat:"Bathroom",crowd:"Family",steal:4,gift:["Ex"],icon:"💨"},
+{id:59,name:"The Comfy Original Wearable Blanket",price:"$39.99",num:39.99,checked:"3 Dec 2026",why:"It is a hoodie so big you can hide your whole snack stash inside it.",budget:"$25-$50",cat:"Home",crowd:"Family",steal:4,gift:["Sister","Mum"],icon:"🧥"},
+{id:60,name:"5 Pound Giant Gummy Bear",price:"$40.57",num:40.57,checked:"3 Dec 2026",why:"One bear, five pounds of candy, zero self control required.",budget:"$25-$50",cat:"Home",crowd:"Friends",steal:3,gift:["Someone Who Has Everything"],icon:"🐻"},
+{id:61,name:"Pet Rock: The Original by Gary Dahl",price:"$29.99",num:29.99,checked:"3 Dec 2026",why:"The lowest maintenance pet ever, it is already trained to sit and stay.",budget:"$25-$50",cat:"Geeky",crowd:"Any",steal:3,gift:["Pet Lovers","Someone Who Has Everything"],icon:"🪨"},
+{id:62,name:"YAQUMW Mini Counterweight Trebuchet Kit",price:"$59.90",num:59.90,checked:"3 Dec 2026",why:"Build a tiny siege engine for your desk and launch snacks at your enemies.",budget:"Over $50",cat:"Geeky",crowd:"Friends",steal:3,gift:["Gamers","Brother"],icon:"🏰"},
+{id:63,name:"From Crook to Cook: Platinum Recipes from Tha Boss Dogg's Kitchen (Snoop Dogg Cookbook)",price:"$15.17",num:15.17,checked:"28 Nov 2026",why:"Snoop teaching soul food with total confidence is the joke and the recipe book in one.",budget:"$10-$25",cat:"Books",crowd:"Family",steal:5,gift:["Dad","Someone Who Has Everything"],icon:"👨‍🍳"},
+{id:64,name:"How to Traumatize Your Children: 7 Proven Methods to Help You Screw Up Your Kids Deliberately and with Skill (Knock Knock Self-Hurt Books)",price:"$7.03",num:7.03,checked:"3 Dec 2026",why:"It gives terrible parenting advice on purpose, so the title does all the work.",budget:"Under $10",cat:"Books",crowd:"Family",steal:5,gift:["Dad","Mum"],icon:"📖"},
+{id:65,name:"101 So Bad, They're Good Dad Jokes",price:"$4.28",num:4.28,checked:"3 Dec 2026",why:"The jokes are so bad they hurt, which is exactly why Dad will read them out loud.",budget:"Under $10",cat:"Books",crowd:"Family",steal:5,gift:["Dad"],icon:"📖"},
+{id:66,name:"Prank-O Birthie Stick Gag Gift Boxes for Presents, Empty Box",price:"$8.99",num:8.99,checked:"3 Dec 2026",why:"It is an empty box for a fake product, so the real gift hides inside the confusion.",budget:"Under $10",cat:"Party",crowd:"Friends",steal:5,gift:["Brother"],icon:"🎁"},
+{id:67,name:"One Casa Inflatable T-Rex Costume for Adult, Blow Up Halloween T-Rex Suit",price:"$44.99",num:44.99,checked:"3 Dec 2026",why:"A grown adult waddling around as a tiny armed dinosaur never stops being funny.",budget:"$25-$50",cat:"Wearable",crowd:"Friends",steal:5,gift:["Brother","Someone Who Has Everything"],icon:"🦖"},
+{id:68,name:"Scott's Tots DSB1001 Dwight Schrute Bobblehead From The Office",price:"$18.98",num:18.98,checked:"3 Dec 2026",why:"Dwight nodding along to everything in meetings is the perfect desk manager.",budget:"$10-$25",cat:"Desk",crowd:"Office",steal:4,gift:["Boss"],icon:"🗿"},
+{id:69,name:"Cleveland Street Novelties Christmas Leg Lamp LED Night Light",price:"$29.99",num:29.99,checked:"25 Nov 2026",why:"It is a major award, in lamp form, glowing in the window for the whole street.",budget:"$25-$50",cat:"Christmas",crowd:"Family",steal:4,gift:["Dad"],icon:"💡"},
+{id:70,name:"Ugly Christmas Sweater Coloring Book, 50 Designs",price:"$7.99",num:7.99,checked:"3 Dec 2026",why:"You get to colour the ugly sweater instead of wearing one.",budget:"Under $10",cat:"Christmas",crowd:"Family",steal:4,gift:["Mum","Sister"],icon:"🎄"},
+{id:71,name:"Nostalgia Tabletop Indoor Electric S'mores Maker, Smores Kit With Marshmallow Roasting Sticks and 4 Trays",price:"$27.99",num:27.99,checked:"3 Dec 2026",why:"Campfire dessert in the living room, in pyjamas, with no smoke alarm drama.",budget:"$25-$50",cat:"Home",crowd:"Family",steal:5,gift:["Sister","Someone Who Has Everything"],icon:"🔥"},
+{id:72,name:"There Are Moms Way Worse Than You: Irrefutable Proof That You Are Indeed a Fantastic Parent",price:"$7.97",num:7.97,checked:"30 Nov 2026",why:"It proves Mum is doing fine by showing animals doing parenting much worse.",budget:"Under $10",cat:"Books",crowd:"Family",steal:5,gift:["Mum"],icon:"📖"},
+{id:73,name:"You've Been Poisoned Coffee Mug",price:"$16.00",num:16.00,checked:"roundup price, verify on Amazon",why:"The punchline hides at the bottom, so you only read it after finishing the coffee.",budget:"$10-$25",cat:"Desk",crowd:"Friends",steal:4,gift:["Ex","Coffee Lovers"],icon:"☕",note:"$16.00 is from a roundup, not confirmed on an Amazon listing page. Verify on Amazon before treating it as an Amazon price."},
+{id:74,name:"Cozystar Wearable Blanket Hoodie with Giant Pocket (Pet Won't Leave), Extra Soft Sherpa Fleece",price:"$38.99",num:38.99,checked:"3 Dec 2026",why:"It is a blanket you wear, with a built in pocket for the pet who already owns the sofa.",budget:"$25-$50",cat:"Home",crowd:"Family",steal:5,gift:["Pet Lovers","Sister"],icon:"🐾"},
+{id:75,name:"Bnuitland Burritos Tortilla Throw Blanket, 300 GSM Double Sided Giant Funny Gift",price:"$9.99",num:9.99,checked:"10 Nov 2026",why:"Wrap yourself up and become the burrito you were always meant to be.",budget:"Under $10",cat:"Home",crowd:"Family",steal:5,gift:["Sister","Someone Who Has Everything"],icon:"🌯"},
+{id:76,name:"Katamco The Original Toilet Timer (Classic), As Seen on Shark Tank",price:"$14.99",num:14.99,checked:"3 Dec 2026",why:"It gives bathroom phone scrollers a strict five minute deadline.",budget:"$10-$25",cat:"Bathroom",crowd:"Family",steal:4,gift:["Dad","Brother"],icon:"⏱️"},
+{id:77,name:"Gamer Gifts for Men Boys Tumbler with Handle and Straws 40oz Stainless Steel, I Paused My Game to Be Here",price:"$18.34",num:18.34,checked:"15 Nov 2026",why:"It admits pausing the game was a huge personal sacrifice.",budget:"$10-$25",cat:"Drinkware",crowd:"Friends",steal:4,gift:["Gamers"],icon:"🎮"},
+{id:78,name:"Game Over Controller Coffee Mug, Ceramic 11 oz",price:"$11.99",num:11.99,checked:"3 Dec 2026",why:"It says Game Over before coffee, which is how every gamer feels in the morning.",budget:"$10-$25",cat:"Desk",crowd:"Friends",steal:4,gift:["Gamers","Coffee Lovers"],icon:"🎮"},
+{id:79,name:"Dad Joke Button",price:"$19.95",num:19.95,checked:"3 Dec 2026",why:"One press delivers 75 plus groan worthy one liners on demand.",budget:"$10-$25",cat:"Desk",crowd:"Office",steal:4,gift:["Dad","Boss"],icon:"🔘"},
+{id:80,name:"PRO Finger Chopsticks for Gamers, As Seen on Shark Tank",price:"$15.99",num:15.99,checked:"3 Dec 2026",why:"Snack without getting cheese dust on the controller, which is a gamer emergency solved.",budget:"$10-$25",cat:"Kitchen",crowd:"Friends",steal:5,gift:["Gamers"],icon:"🥢"},
+{id:81,name:"Nicolas Cage Sequin Pillow Cover",price:"$14.99",num:14.99,checked:"3 Dec 2026",why:"Flip the sequins and Nicolas Cage appears, flip again and he is gone.",budget:"$10-$25",cat:"Home",crowd:"Friends",steal:4,gift:["Sister","Someone Who Has Everything"],icon:"✨"},
+{id:82,name:"Tiny Arcade Atari 2600 Mini Console",price:"$39.99",num:39.99,checked:"3 Dec 2026",why:"A tiny console for a grown adult who still thinks he was great at games in 1985.",budget:"$25-$50",cat:"Geeky",crowd:"Family",steal:4,gift:["Brother","Gamers"],icon:"🕹️"},
+{id:83,name:"Mini Bob Ross Paint-by-Numbers Kit",price:"$8.76",num:8.76,checked:"3 Dec 2026",why:"Paint three tiny happy landscapes while pretending your kitchen table is a mountain studio.",budget:"Under $10",cat:"Home",crowd:"Family",steal:3,gift:["Mum"],icon:"🎨"},
+{id:84,name:"Globbles, Set of 6, TikTok-famous sticky fidget toys",price:"$11.99",num:11.99,checked:"3 Dec 2026",why:"Throw a squishy blob at the ceiling and watch it stick. That is the whole game.",budget:"$10-$25",cat:"Party",crowd:"Friends",steal:4,gift:["Brother"],icon:"🫧"},
+{id:85,name:"Murdle, a book of 100 murder-mystery logic puzzles",price:"$12.48",num:12.48,checked:"3 Dec 2026",why:"Relax with a puzzle where the gardener probably did it.",budget:"$10-$25",cat:"Books",crowd:"Friends",steal:3,gift:["Someone Who Has Everything"],icon:"🔎"},
+{id:86,name:"Vlasic Pickle Balls, pickle-flavoured puffs",price:"$2.18",num:2.18,checked:"3 Dec 2026",why:"Pickle flavour, but as a snack you eat by the handful.",budget:"Under $10",cat:"Party",crowd:"Friends",steal:3,gift:[],icon:"🥒",note:"Another list showed $3.47. Price varies by pack."},
+{id:87,name:"Wind-up Toy, Cat Riding a Robot Vacuum",price:"$10.18",num:10.18,checked:"3 Dec 2026",why:"The internet video, but as a wind-up toy on your desk.",budget:"$10-$25",cat:"Desk",crowd:"Friends",steal:4,gift:["Pet Lovers"],icon:"🐱"},
+{id:88,name:"1,000-piece Pooping Dogs Puzzle",price:"$16.99",num:16.99,checked:"3 Dec 2026",why:"A thousand pieces, all of them dogs doing their business. Good luck framing it.",budget:"$10-$25",cat:"Party",crowd:"Family",steal:4,gift:["Pet Lovers"],icon:"🧩"},
+{id:89,name:"Opossum Toy Driving a Peanut Car, pull-back toy",price:"$12.46",num:12.46,checked:"3 Dec 2026",why:"An opossum got its licence and bought a peanut. Congrats, possum.",budget:"$10-$25",cat:"Party",crowd:"Friends",steal:4,gift:[],icon:"🚗",note:"Another list showed $11.93."},
+{id:90,name:"Sad Duck Night-Light, squishy, tap to change brightness",price:"$16.99",num:16.99,checked:"3 Dec 2026",why:"A duck so sad it melted into the table, and now it glows.",budget:"$10-$25",cat:"Home",crowd:"Family",steal:4,gift:["Sister"],icon:"🦆"},
+{id:91,name:"Mini Claw Machine, fill with tiny treats, works with fake coins or real quarters",price:"$38.99",num:38.99,checked:"3 Dec 2026",why:"We have a claw machine at home now, and it is loud.",budget:"$25-$50",cat:"Party",crowd:"Family",steal:4,gift:["Someone Who Has Everything","Gamers"],icon:"🕹️"},
+{id:92,name:"Screaming Goat Keyboard Clicker Keychain",price:"$13.29",num:13.29,checked:"3 Dec 2026",why:"Bop it on the head and it wails. Almost makes you feel bad. Almost.",budget:"$10-$25",cat:"Desk",crowd:"Office",steal:4,gift:["Boss"],icon:"🐐"},
+{id:93,name:"Ransom Note Sticker Book, 2,000 peel-off stickers",price:"$15.62",num:15.62,checked:"3 Dec 2026",why:"Send threatening letters without cutting up magazines.",budget:"$10-$25",cat:"Desk",crowd:"Friends",steal:3,gift:["Ex"],icon:"✉️"},
+{id:94,name:"Tin of Emergency Googly Eyes, 150 self-adhesive eyes in three sizes",price:"$8.95",num:8.95,checked:"3 Dec 2026",why:"Turn every stapler in the office into a tiny new friend.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:4,gift:["Boss"],icon:"👀"},
+{id:95,name:"Squishy Blobfish Stress Ball",price:"$10.87",num:10.87,checked:"3 Dec 2026",why:"A blobfish, as a friend and a stress ball in one.",budget:"$10-$25",cat:"Desk",crowd:"Office",steal:3,gift:["Boss","Ex"],icon:"🐟"},
+{id:96,name:"Snail Headband",price:"$5.99",num:5.99,checked:"3 Dec 2026",why:"Wear a snail on your head and become the CEO of slow texting.",budget:"Under $10",cat:"Party",crowd:"Friends",steal:3,gift:["Sister"],icon:"🐌"},
+{id:97,name:"Artreeiger 2 Pack Poop Knife, silicone, 9.8-inch",price:"about $6",num:6,checked:"3 Nov 2026",why:"A poop knife, sold with a straight face as a toilet tool.",budget:"Under $10",cat:"Bathroom",crowd:"Friends",steal:4,gift:["Brother","Ex"],icon:"🔪",note:"Price checked 3 Nov 2026. Recheck before buying."},
+{id:98,name:"Hidden Message Ceramic Coffee Mug, 11 oz",price:"about $8",num:8,checked:"3 Nov 2026",why:"The joke is hidden in the pattern until you tilt the mug to drink.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:3,gift:["Coffee Lovers","Boss"],icon:"☕",note:"Price checked 3 Nov 2026. Recheck before buying."},
+{id:99,name:"10Pcs Funny Pens for Adults, sarcastic office sayings",price:"about $8",num:8,checked:"3 Nov 2026",why:"Ten pens, ten sarcastic sayings, one for every coworker you tolerate.",budget:"Under $10",cat:"Desk",crowd:"Office",steal:3,gift:["Boss","Ex"],icon:"🖊️",note:"Price checked 3 Nov 2026. Recheck before buying."},
+{id:100,name:"Bicycle Pizza Cutter, 1/10-scale road bike, both wheels are blades, with display stand",price:"about $20",num:20,checked:"3 Nov 2026",why:"Slice pizza with a tiny bicycle. The wheels do the cutting.",budget:"$10-$25",cat:"Kitchen",crowd:"Family",steal:4,gift:["Dad"],icon:"🚲",note:"Price checked 3 Nov 2026, right at the $20 guide cap. Recheck before buying."}
+];
+var DEALS=[
+{day:1,id:26,label:"Day 1"},
+{day:2,id:1,label:"Day 2"},
+{day:3,id:27,label:"Day 3"},
+{day:4,id:32,label:"Day 4"},
+{day:5,id:28,label:"Day 5"},
+{day:6,id:67,label:"Day 6"},
+{day:7,id:91,label:"Day 7"}
+];
+var COLORS=["#FFC91A","#FF5C9E","#7ED6FF","#8EFFA1","#FFB26B","#D6B3FF"];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function stars(n){var s="";for(var i=0;i<5;i++){s+= i<n ? "★":"☆"}return s+" "+n+"/5 steal"}
+function cardHTML(p){
+  var bg=COLORS[p.id%COLORS.length];
+  var note=p.note?'<p class="note">'+esc(p.note)+'</p>':"";
+  return '<article class="card"><div class="tile" style="background:'+bg+'">'+p.icon+'</div><h3>'+esc(p.name)+'</h3><p class="why">'+esc(p.why)+'</p><div class="meta"><span class="chip">'+esc(p.budget)+'</span><span class="chip pink">'+esc(p.cat)+'</span><span class="chip">'+esc(p.crowd)+'</span></div><div class="price-row"><span class="price">'+esc(p.price)+'</span><span class="checked">checked '+esc(p.checked)+'</span></div><div class="stars">'+stars(p.steal)+'</div>'+note+'<button class="buy" data-name="'+esc(p.name)+'">Check on Amazon</button></article>';
+}
+function renderGrid(el,list){el.innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty">No matches. Try a different filter. The pickle believes in you.</div>'}
+// Views
+function showView(v){
+  document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});
+  document.getElementById("view-"+v).classList.add("active");
+  document.querySelectorAll(".navlink").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===v && !b.getAttribute("data-scroll"))});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-view]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.getAttribute("data-view");var sc=b.getAttribute("data-scroll");
+    showView(v);
+    if(sc){setTimeout(function(){var t=document.getElementById(sc);if(t)t.scrollIntoView({behavior:"smooth"})},80)}
+  });
+});
+document.querySelectorAll("[data-goto]").forEach(function(b){
+  b.addEventListener("click",function(){showView("home");setTimeout(function(){var t=document.getElementById(b.getAttribute("data-goto"));if(t)t.scrollIntoView({behavior:"smooth"})},80)});
+});
+// Toast for placeholder buy buttons
+var toast=document.getElementById("toast");var toastTimer;
+document.addEventListener("click",function(e){
+  if(e.target.classList && e.target.classList.contains("buy")){
+    toast.textContent="Link coming soon. Buy buttons are placeholders until the Amazon Associates ID is added. Product: "+e.target.getAttribute("data-name");
+    toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show")},3400);
+  }
+});
+// Daily deal
+var dayTabs=document.getElementById("dayTabs");var dealCard=document.getElementById("dealCard");var activeDay=1;
+function renderDeal(){
+  dayTabs.innerHTML=DEALS.map(function(d){return '<button class="daytab'+(d.day===activeDay?" active":"")+'" data-day="'+d.day+'">'+d.label+'</button>'}).join("");
+  dayTabs.querySelectorAll(".daytab").forEach(function(b){b.addEventListener("click",function(){activeDay=parseInt(b.getAttribute("data-day"));renderDeal()})});
+  var d=DEALS.filter(function(x){return x.day===activeDay})[0];
+  var p=PRODUCTS.filter(function(x){return x.id===d.id})[0];
+  dealCard.innerHTML='<div style="font-size:3rem">'+p.icon+'</div><div style="font-weight:900;color:var(--yellow)">DAY '+d.day+' PICK</div><h3 style="font-size:1.5rem;margin:6px 0">'+esc(p.name)+'</h3><p style="font-weight:700;max-width:560px">'+esc(p.why)+'</p><div class="price">'+esc(p.price)+' <span style="font-size:.85rem;color:#fff;font-family:Nunito">checked '+esc(p.checked)+'</span></div><p style="font-weight:800">'+stars(p.steal)+' &nbsp;•&nbsp; '+esc(p.budget)+' &nbsp;•&nbsp; '+esc(p.cat)+' &nbsp;•&nbsp; For '+esc(p.crowd)+'</p><button class="buy" style="max-width:320px" data-name="'+esc(p.name)+'">Check on Amazon</button>';
+}
+renderDeal();
+// White Elephant filters
+var BUDGETS=["All budgets","Under $10","$10-$25","$25-$50","Over $50"];
+var CROWDS=["All crowds","Office","Family","Friends","Any"];
+var weB="All budgets",weC="All crowds";
+var weBudgetEl=document.getElementById("weBudget"),weCrowdEl=document.getElementById("weCrowd"),weGrid=document.getElementById("weGrid"),weCount=document.getElementById("weCount");
+function renderWEControls(){
+  weBudgetEl.innerHTML=BUDGETS.map(function(b){return '<button class="pill'+(b===weB?" active":"")+'" data-b="'+b+'">'+b+'</button>'}).join("");
+  weCrowdEl.innerHTML=CROWDS.map(function(c){return '<button class="pill'+(c===weC?" active":"")+'" data-c="'+c+'">'+c+'</button>'}).join("");
+  weBudgetEl.querySelectorAll(".pill").forEach(function(b){b.addEventListener("click",function(){weB=b.getAttribute("data-b");renderWE()})});
+  weCrowdEl.querySelectorAll(".pill").forEach(function(b){b.addEventListener("click",function(){weC=b.getAttribute("data-c");renderWE()})});
+}
+function renderWE(){
+  renderWEControls();
+  var list=PRODUCTS.filter(function(p){return (weB==="All budgets"||p.budget===weB)&&(weC==="All crowds"||p.crowd===weC||p.crowd==="Any")});
+  list=list.slice().sort(function(a,b){return b.steal-a.steal});
+  weCount.textContent=list.length+" White Elephant picks. Highest steal rating first.";
+  renderGrid(weGrid,list);
+}
+renderWE();
+// Gift finder
+var PEOPLE=["Dad","Mum","Brother","Sister","Boss","Ex","Someone Who Has Everything","Pet Lovers","Gamers","Coffee Lovers"];
+var activePerson="Dad";
+var giftPills=document.getElementById("giftPills"),giftGrid=document.getElementById("giftGrid"),giftCount=document.getElementById("giftCount");
+function renderGift(){
+  giftPills.innerHTML=PEOPLE.map(function(pp){return '<button class="pill'+(pp===activePerson?" active":"")+'" data-p="'+pp+'">For '+pp+'</button>'}).join("");
+  giftPills.querySelectorAll(".pill").forEach(function(b){b.addEventListener("click",function(){activePerson=b.getAttribute("data-p");renderGift()})});
+  var list=PRODUCTS.filter(function(p){return p.gift.indexOf(activePerson)>-1});
+  giftCount.textContent=list.length+" funny picks for "+activePerson+".";
+  renderGrid(giftGrid,list);
+}
+renderGift();
+// Feed
+var feedGrid=document.getElementById("feedGrid"),feedCount=document.getElementById("feedCount"),searchBox=document.getElementById("searchBox"),sortSel=document.getElementById("sortSel");
+function renderFeed(){
+  var q=searchBox.value.trim().toLowerCase();
+  var list=PRODUCTS.filter(function(p){return !q||(p.name+" "+p.why+" "+p.cat+" "+p.crowd).toLowerCase().indexOf(q)>-1});
+  if(sortSel.value==="steal")list=list.slice().sort(function(a,b){return b.steal-a.steal});
+  if(sortSel.value==="low")list=list.slice().sort(function(a,b){return a.num-b.num});
+  if(sortSel.value==="high")list=list.slice().sort(function(a,b){return b.num-a.num});
+  feedCount.textContent="Showing "+list.length+" of 100 finds.";
+  renderGrid(feedGrid,list);
+}
+searchBox.addEventListener("input",renderFeed);
+sortSel.addEventListener("change",renderFeed);
+renderFeed();
+</script>
+</body>
+</html>
